@@ -44,16 +44,23 @@ During continuous live-stream testing, the system successfully triggered active 
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Browser Camera] -->|WebRTC Stream| B[Streamlit UI]
-    B --> C[DrowsinessDetector<br/>MediaPipe Tasks]
-    C --> D[EventDetector<br/>EAR/MAR/Pose]
-    C --> E[DrowsinessLogic<br/>Temporal State Machine]
-    D --> E
-    E --> F[RiskScorer<br/>Weighted Fusion]
-    F -->|HIGH Risk| G[Audio Alarm<br/>Pygame Thread]
-    F --> H[(SQLite DB<br/>Session Logs)]
-    H --> I[HTML/JSON Report<br/>Generator]
+    B --> C[DrowsinessDetector\nMediaPipe Tasks]
+    C --> D[EventDetector\nEAR/MAR/Pose]
+    D --> E[DrowsinessLogic\nTemporal State Machine]
+    E --> F[RiskScorer\nWeighted Fusion]
     
-    style G fill:#f96,stroke:#333,stroke-width:2px
-    style F fill:#ff9,stroke:#333,stroke-width:2px
+    F -->|HIGH RISK| G[Visual Alert]
+    F -->|LOW RISK| H[(SQLite DB\nSession Logs)]
+    F --> I[Dashboard]
+    
+    style A fill:#2d2d2d,stroke:#fff,stroke-width:2px,color:#fff
+    style B fill:#2d2d2d,stroke:#fff,stroke-width:2px,color:#fff
+    style C fill:#2d2d2d,stroke:#fff,stroke-width:2px,color:#fff
+    style D fill:#2d2d2d,stroke:#fff,stroke-width:2px,color:#fff
+    style E fill:#2d2d2d,stroke:#fff,stroke-width:2px,color:#fff
+    style F fill:#f9d56e,stroke:#fff,stroke-width:2px,color:#000
+    style G fill:#e07a5f,stroke:#fff,stroke-width:2px,color:#fff
+    style H fill:#3d405b,stroke:#fff,stroke-width:2px,color:#fff
+    style I fill:#81b29a,stroke:#fff,stroke-width:2px,color:#fff
